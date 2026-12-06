@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Sudo",
+    "description": "Gives the agent a sudo tool: commands run as root, but only after you authorize in the DSH UI with your login password. When the agent calls sudo, a dialog shows the command and offers a scope: just this command, 5 minutes, 10 minutes, or the session. The password is verified by sudo itself and kept only in the DSH process memory until the scope ends, you turn Sudo off, the session is archived, or DSH restarts; it is never written to disk, and wrong attempts are rate-limited. A chip in the composer toolbar shows the remaining time, arms root by hand, or turns Sudo off. The model has no way around the password."
+  }
+}
