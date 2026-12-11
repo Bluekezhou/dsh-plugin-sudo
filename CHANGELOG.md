@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Fix: the plugin can start again in the same process. It built its Remote decorator on every start, so the second one (after a Typert Gateway restart, or disable → enable) marked the same methods with a second reader record, failed with `Remote method "status" has conflicting invocation markers`, and stayed failed until it was restarted once more. The decorator is now built once per module load.
+
 ## 0.1.0
 
 - `sudo` tool for the agent: a shell command runs as root through `sudo -A -k -- sh -c`, only after the user authorizes it in the DSH UI with their login password.

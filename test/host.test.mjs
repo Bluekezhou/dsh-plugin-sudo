@@ -175,3 +175,12 @@ test('a pending request reports its deadline, and the dialog can count down to i
   await host.reject(agent.id, { id: pending.id });
   assert.deepEqual(await r.promise, { authorized: false, reason: 'rejected' });
 });
+
+test('the Remote methods survive a restart: one decorator, so a later start marks nothing new', async () => {
+  const { markRemote } = await import('../index.js');
+  class Surface { async status() {} async arm() {} async reject() {} async disarm() {} }
+  // The plugin starts again whenever a dependency restarts or it is disabled and enabled:
+  // the cached class keeps the marks of its first start, and typert-protocol refuses a second
+  // reader record on the same method. A decorator built per start fails here.
+  assert.doesNotThrow(() => { markRemote(Surface.prototype, new Surface()); markRemote(Surface.prototype, new Surface()); });
+});

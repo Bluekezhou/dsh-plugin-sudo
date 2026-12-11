@@ -274,14 +274,22 @@ export function renderSudo(value) {
   return parts.map(p => p.endsWith('\n') ? p : p + '\n').join('').trimEnd();
 }
 
+// One decorator application owns the frozen reader record that marks these methods. Built per
+// instance, it would mark the same cached prototype method with a new record at the plugin's
+// next start (a dependency restart, disable → enable) and fail as a conflicting marker.
+const onSession = Remote({ resources: { session: sessionId => sessionId } });
+const REMOTE_METHODS = ['status', 'arm', 'reject', 'disarm'];
+/** Apply the decorator by hand: this plain ESM file has no decorator syntax. */
+export const markRemote = (prototype, service) => {
+  for (const name of REMOTE_METHODS) onSession(prototype[name], { kind: 'method', name, static: false, private: false, addInitializer: init => init.call(service) });
+};
+
 /** Remote surface. Session methods name their `session` resource so a remote peer's access is decided per session. */
 class SudoRemote extends TypertRemoteService {
   constructor(ctx, host) {
     super(ctx, 'sudo');
     this.host = host;
-    const decorate = (name, decorator) => decorator(SudoRemote.prototype[name], { kind: 'method', name, static: false, private: false, addInitializer: init => init.call(this) });
-    const onSession = Remote({ resources: { session: sessionId => sessionId } });
-    for (const name of ['status', 'arm', 'reject', 'disarm']) decorate(name, onSession);
+    markRemote(SudoRemote.prototype, this);
   }
   async status(sessionId) { return this.host.state(sessionId); }
   async arm(sessionId, input) { return this.host.arm(sessionId, input); }
