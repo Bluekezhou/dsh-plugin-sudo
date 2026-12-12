@@ -165,6 +165,27 @@ test('the tool definition compiles under the real dsh-tools schema compiler', as
   host.dispose();
 });
 
+test('authorization logs contain only the decision and session, while the dialog keeps the exact command', async t => {
+  const { sudoTool } = await import('../index.js');
+  const { host, agent } = make();
+  t.after(() => host.dispose());
+  const lines = [], command = 'private-argument\nsecond line', description = 'private description';
+  const stop = new Error('stop before shell setup');
+  const tool = sudoTool({ logger: { info: (...args) => lines.push(args) } }, host, cfgOf(), () => { throw stop; });
+  const call = () => tool.execute({ command, description }, { agent, signal: new AbortController().signal, callId: 'c1' });
+  const denied = call();
+  const { pending } = await host.state(agent.id);
+  assert.equal(pending.command, command);
+  host.reject(agent.id, { id: pending.id });
+  assert.equal((await denied).authorized, false);
+  await host.arm(agent.id, { password: 'right', minutes: 5 });
+  await assert.rejects(call(), error => error === stop);
+  assert.deepEqual(lines, [
+    ['sudo: not authorized (rejected) session=session-s1'],
+    ['sudo: authorized (scope timed) session=session-s1'],
+  ]);
+});
+
 test('a pending request reports its deadline, and the dialog can count down to it', async () => {
   const { host, agent } = make({ waitMs: 600 });
   const r = pend(host, agent, 'id -u');

@@ -21,6 +21,7 @@ agent calls sudo(command="apt install -y foo")
 - **Askpass**: the plugin writes a one-run askpass script containing only a window token; sudo launches it, and it fetches the password from the DSH process over a user-only Unix socket (`~/.dsh/sudo/askpass.sock`). The socket answers only while that window lives, so the moment the scope ends sudo fails. The password is held in memory only.
 - **Scopes** (`durations`, default `[5, 10]` minutes): a one-shot window ends when its command ran; a timed window ends at its deadline; the session window ends on close/archive or DSH restart (it lives in memory). "关闭 Sudo" ends it at once.
 - Wrong passwords are rate-limited: `maxAttempts` (5) consecutive misses lock for `lockSeconds` (60), doubling on each consecutive lock. An infrastructure failure (sudo not runnable) is reported, not charged.
+- **Authorization logs**: the plugin logs the session ID and decision (scope or refusal reason), not the command, description, password or askpass token. The approval dialog still shows the full command. This does not redact DSH tool history or OS audit logs, or remove old log entries. Avoid putting secrets in command arguments.
 - The agent has no way around the password: the tool only ever runs `sudo`, which only ever gets the password through the armed window.
 
 ## Requirements

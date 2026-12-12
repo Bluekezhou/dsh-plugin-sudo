@@ -227,7 +227,8 @@ export function sudoTool(ctx, host, cfg, askpassScript) {
       if (args.timeoutMs !== undefined && !(args.timeoutMs > 0)) throw new ToolArgsError(['timeoutMs must be a positive number']);
       const agent = exec.agent, sessionId = agent.id;
       const grant = await host.request(agent, command, exec.signal);
-      ctx.logger?.info(`sudo: ${grant.authorized ? `authorized (scope ${host.scopeOf(sessionId) ?? 'once'})` : `not authorized (${grant.reason})`} session=${sessionId} command=${JSON.stringify(command).slice(0, 200)}`);
+      // Command arguments (even a short prefix) and descriptions may contain secrets.
+      ctx.logger?.info(`sudo: ${grant.authorized ? `authorized (scope ${host.scopeOf(sessionId) ?? 'once'})` : `not authorized (${grant.reason})`} session=${sessionId}`);
       if (exec.signal.aborted) throw new ToolAborted();
       if (!grant.authorized) return { authorized: false, reason: grant.reason, cwd: '', exitCode: null, signal: null, timedOut: false, stdout: '', stderr: '', truncated: false };
       // One askpass script per run: sudo launches it to fetch the password from this process.
