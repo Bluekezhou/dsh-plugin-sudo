@@ -6,12 +6,12 @@
   "description": "Root on demand for a DSH agent: a `sudo` tool whose commands the user authorizes in the UI with their own login password, for one command, minutes, or the session.",
   "engines": {
     "node": ">=22.13.0",
-    "dsh": "0.2.2-rc.5"
+    "dsh": "0.3.0-rc.1"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-typert-protocol": "0.2.2-rc.5",
-    "@deepseek-ai/schemastery": "3.19.0",
-    "@deepseek-ai/dsh-tools": "0.2.2-rc.5"
+    "@deepseek-ai/dsh-typert-protocol": "0.3.0-rc.1",
+    "@deepseek-ai/schemastery": "3.20.0",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.1"
   },
   "scripts": {
     "test": "node --test test/*.test.mjs",
