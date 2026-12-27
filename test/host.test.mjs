@@ -51,7 +51,9 @@ test('while a window is armed, requests resolve at once with the same token', as
   assert.equal((await host.state(agent.id)).mode, 'timed');
 });
 
-test('wrong passwords are counted, then lock, and never open a window', async () => {
+test('wrong passwords are counted, then lock, and never open a window', async t => {
+  // Compare exact lock durations independently of elapsed wall time between awaits.
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
   const { host, agent } = make({ maxAttempts: 2, lockSeconds: 30 });
   const r = pend(host, agent);
   const id = (await host.state(agent.id)).pending.id;

@@ -1,17 +1,17 @@
 {
   "name": "dsh-plugin-sudo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Root on demand for a DSH agent: a `sudo` tool whose commands the user authorizes in the UI with their own login password, for one command, minutes, or the session.",
   "engines": {
     "node": ">=22.13.0",
-    "dsh": "0.3.0-rc.1"
+    "dsh": "0.4.0-rc.1"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-typert-protocol": "0.3.0-rc.1",
-    "@deepseek-ai/schemastery": "3.20.0",
-    "@deepseek-ai/dsh-tools": "0.3.0-rc.1"
+    "@deepseek-ai/dsh-typert-protocol": "0.4.0-rc.1",
+    "@deepseek-ai/schemastery": "3.21.0",
+    "@deepseek-ai/dsh-tools": "0.4.0-rc.1"
   },
   "scripts": {
     "test": "node --test test/*.test.mjs",

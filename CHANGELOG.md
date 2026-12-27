@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 — 2026-12-27
 
+- Requires DSH 0.4.0-rc.1. Stabilize lock duration tests using a fixed clock; authorization behavior is unchanged.
 - Fix: the plugin can start again in the same process. It built its Remote decorator on every start, so the second one (after a Typert Gateway restart, or disable → enable) marked the same methods with a second reader record, failed with `Remote method "status" has conflicting invocation markers`, and stayed failed until it was restarted once more. The decorator is now built once per module load.
 
 ## 0.1.0
